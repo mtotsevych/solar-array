@@ -1,0 +1,26 @@
+# Convenience orchestration for the common use cases.
+#
+#   docker compose run --rm example   # runs examples/run_example.py
+#   docker compose run --rm tests     # runs the full pytest suite
+#   docker compose run --rm lint      # runs flake8 over the codebase
+
+services:
+  example:
+    build:
+      context: .
+      target: runtime
+    image: solar-array:latest
+
+  tests:
+    build:
+      context: .
+      target: dev
+    image: solar-array:dev
+    command: ["pytest", "-v"]
+
+  lint:
+    build:
+      context: .
+      target: dev
+    image: solar-array:dev
+    command: ["flake8", "src/", "tests/", "examples/"]

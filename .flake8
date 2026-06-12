@@ -1,0 +1,29 @@
+[flake8]
+# Classic PEP 8 line length.
+max-line-length = 79
+
+# Stay close to PEP 8; only ignore the rules that conflict with how `black`
+# (and PEP 8 itself, as of recent updates) formats code.
+extend-ignore =
+    # E203: whitespace before ':' -- conflicts with PEP 8 slicing style.
+    E203,
+    # W503: line break before binary operator -- the modern PEP 8
+    # recommendation is the opposite (W504), so we silence the legacy rule.
+    W503
+
+per-file-ignores =
+    # __init__.py re-exports the public API; the module-level names are
+    # imported for their side effect of populating __all__, not used inline.
+    src/solar_array/__init__.py:F401
+
+exclude =
+    .git,
+    .venv,
+    venv,
+    __pycache__,
+    .pytest_cache,
+    .mypy_cache,
+    .ruff_cache,
+    build,
+    dist,
+    *.egg-info
